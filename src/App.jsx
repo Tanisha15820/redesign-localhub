@@ -6,6 +6,7 @@ import SectionHeader from "./components/SectionHeader";
 import AboutPage from "./Pages/AboutPage";
 import Footer from "./components/Footer";
 import ContactPage from "./Pages/ContactPage";
+import ServicesPage from "./Pages/ServicesPage";
 
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
         <Route path="/services" element={<ServicesSection />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
+         <Route path="/services-page" element={<ServicesPage />} />
       </Routes>
 
        <Footer/>

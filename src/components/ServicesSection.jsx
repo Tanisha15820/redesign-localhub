@@ -1,5 +1,4 @@
 
-
 // import { useState, useRef } from "react";
 // import SectionHeader from "./SectionHeader";
 // import Reveal from "./Reveal";
@@ -132,7 +131,7 @@
 //       onMouseEnter={() => setHovered(true)}
 //       onMouseLeave={() => setHovered(false)}
 //       style={{
-//         borderRadius: 16,
+//         borderRadius: 18,
 //         overflow: "hidden",
 //         position: "relative",
 //         width: "100%",
@@ -140,9 +139,10 @@
 //         cursor: "pointer",
 //         transform: hovered ? "translateY(-6px) scale(1.02)" : "translateY(0)",
 //         boxShadow: hovered
-//           ? "0 20px 50px rgba(0,0,0,0.25)"
-//           : "0 2px 12px rgba(0,0,0,0.08)",
-//         transition: "all 0.3s ease",
+//           ? "0 20px 50px rgba(32,150,243,0.25)"
+//           : "0 4px 16px rgba(17,4,41,0.08)",
+//         border: "1px solid rgba(32,150,243,0.08)",
+//         transition: "all 0.35s ease",
 //       }}
 //     >
 //       <img
@@ -156,6 +156,8 @@
 //           objectFit: "cover",
 //         }}
 //       />
+
+//       {/* ORIGINAL DARK OVERLAY */}
 //       <div
 //         style={{
 //           position: "absolute",
@@ -164,11 +166,12 @@
 //             "linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.15))",
 //         }}
 //       />
+
 //       <div
 //         style={{
 //           position: "relative",
 //           zIndex: 2,
-//           padding: "16px 18px",
+//           padding: "18px 20px",
 //           display: "flex",
 //           flexDirection: "column",
 //           justifyContent: "flex-end",
@@ -176,14 +179,26 @@
 //           color: "#fff",
 //         }}
 //       >
-//         <div style={{ fontWeight: 700 }}>{s.title}</div>
-//         <div style={{ fontSize: "0.75rem", opacity: 0.85 }}>{s.sub}</div>
+//         <div style={{ fontWeight: 700, fontSize: "1rem" }}>
+//           {s.title}
+//         </div>
+
+//         <div
+//           style={{
+//             fontSize: "0.78rem",
+//             opacity: 0.88,
+//             color: "#E3F2FD",
+//             marginTop: 4,
+//           }}
+//         >
+//           {s.sub}
+//         </div>
 //       </div>
 //     </div>
 //   );
 // }
 
-// /* ---------------- TOOLS MARQUEE (RESTORED EXACT) ---------------- */
+// /* ---------------- TOOLS MARQUEE ---------------- */
 // function ToolCard({ tool }) {
 //   const [hovered, setHovered] = useState(false);
 
@@ -194,12 +209,13 @@
 //       style={{
 //         flex: "0 0 160px",
 //         height: 110,
-//         borderRadius: 12,
+//         borderRadius: 14,
 //         overflow: "hidden",
 //         position: "relative",
 //         cursor: "pointer",
 //         transform: hovered ? "translateY(-4px)" : "none",
 //         transition: "all 0.25s ease",
+//         border: "1px solid rgba(255,255,255,0.08)",
 //       }}
 //     >
 //       <img
@@ -213,6 +229,8 @@
 //           objectFit: "cover",
 //         }}
 //       />
+
+//       {/* ORIGINAL DARK OVERLAY */}
 //       <div
 //         style={{
 //           position: "absolute",
@@ -221,9 +239,28 @@
 //             "linear-gradient(to top, rgba(0,0,0,0.68), rgba(0,0,0,0.12))",
 //         }}
 //       />
-//       <div style={{ position: "absolute", bottom: 0, padding: 10, color: "#fff" }}>
-//         <div style={{ fontSize: 13, fontWeight: 600 }}>{tool.name}</div>
-//         <div style={{ fontSize: 11, opacity: 0.7 }}>{tool.sub}</div>
+
+//       <div
+//         style={{
+//           position: "absolute",
+//           bottom: 0,
+//           padding: 10,
+//           color: "#fff",
+//         }}
+//       >
+//         <div style={{ fontSize: 13, fontWeight: 600 }}>
+//           {tool.name}
+//         </div>
+
+//         <div
+//           style={{
+//             fontSize: 11,
+//             opacity: 0.8,
+//             color: "#E3F2FD",
+//           }}
+//         >
+//           {tool.sub}
+//         </div>
 //       </div>
 //     </div>
 //   );
@@ -255,8 +292,12 @@
 //   const detailsRef = useRef(null);
 
 //   return (
-//     <section style={{ background: "#fff", padding: "80px 20px" }}>
-
+//     <section
+//       style={{
+//         background: "#FFFFFF",
+//         padding: "80px 20px",
+//       }}
+//     >
 //       <SectionHeader
 //         tag="What we do"
 //         title="Every lever your brand"
@@ -279,13 +320,13 @@
 //               s={s}
 //               onClick={() => {
 //                 setActiveService(s.title);
+
 //                 setTimeout(() => {
-//                   // detailsRef.current?.scrollIntoView({ behavior: "smooth" });
 //                   detailsRef.current?.scrollIntoView({
-//   behavior: "smooth",
-//   block: "start",
-//   inline: "nearest"
-// });
+//                     behavior: "smooth",
+//                     block: "start",
+//                     inline: "nearest",
+//                   });
 //                 }, 100);
 //               }}
 //             />
@@ -306,35 +347,59 @@
 //               gridTemplateColumns: "1fr 1fr",
 //               gap: 40,
 //               alignItems: "center",
-//               padding: "30px",
-//               borderRadius: 24,
-//               background: "#111",
+//               padding: "32px",
+//               borderRadius: 28,
+//               background: "#110429",
 //               color: "#fff",
+//               border: "1px solid rgba(32,150,243,0.12)",
+//               boxShadow: "0 20px 60px rgba(17,4,41,0.18)",
 //             }}
 //           >
 //             <div>
-//               <h2 style={{ fontSize: "2rem", marginBottom: 15 }}>
+//               <h2
+//                 style={{
+//                   fontSize: "2rem",
+//                   marginBottom: 15,
+//                   color: "#FFFFFF",
+//                 }}
+//               >
 //                 {SERVICE_DETAILS[activeService].title}
 //               </h2>
 
-//               <p style={{ opacity: 0.8, lineHeight: 1.8, marginBottom: 12 }}>
+//               <p
+//                 style={{
+//                   opacity: 0.9,
+//                   lineHeight: 1.9,
+//                   marginBottom: 12,
+//                   color: "#E3F2FD",
+//                 }}
+//               >
 //                 {SERVICE_DETAILS[activeService].para1}
 //               </p>
 
-//               <p style={{ opacity: 0.75, lineHeight: 1.8 }}>
+//               <p
+//                 style={{
+//                   opacity: 0.82,
+//                   lineHeight: 1.9,
+//                   color: "#D6ECFF",
+//                 }}
+//               >
 //                 {SERVICE_DETAILS[activeService].para2}
 //               </p>
 
 //               <button
 //                 onClick={() => setActiveService(null)}
 //                 style={{
-//                   marginTop: 25,
-//                   padding: "10px 18px",
-//                   borderRadius: 10,
-//                   background: "#D97757",
+//                   marginTop: 28,
+//                   padding: "11px 20px",
+//                   borderRadius: 12,
+//                   background: "#2096F3",
 //                   color: "#fff",
 //                   border: "none",
 //                   cursor: "pointer",
+//                   fontWeight: 600,
+//                   boxShadow: "0 10px 24px rgba(32,150,243,0.28)",
+//                   transition: "all 0.3s ease",
 //                 }}
 //               >
 //                 Close
@@ -349,7 +414,8 @@
 //                   width: "100%",
 //                   height: "350px",
 //                   objectFit: "cover",
-//                   borderRadius: 20,
+//                   borderRadius: 22,
+//                   border: "1px solid rgba(255,255,255,0.08)",
 //                 }}
 //               />
 //             </div>
@@ -357,12 +423,20 @@
 //         </Reveal>
 //       )}
 
-//       {/* TOOLS (RESTORED) */}
+//       {/* TOOLS */}
 //       <Reveal delay={200}>
 //         <div style={{ marginTop: 60, textAlign: "center" }}>
-//           <p style={{ marginBottom: 20, color: "#777", letterSpacing: "0.08em" }}>
+//           <p
+//             style={{
+//               marginBottom: 20,
+//               color: "#5B6B88",
+//               letterSpacing: "0.08em",
+//               fontWeight: 500,
+//             }}
+//           >
 //             Tools we use
 //           </p>
+
 //           <ToolsMarquee />
 //         </div>
 //       </Reveal>
@@ -377,7 +451,7 @@
 //           display: grid;
 //           grid-template-columns: repeat(4, 1fr);
 //           grid-auto-rows: 160px;
-//           gap: 16px;
+//           gap: 18px;
 //           max-width: 1040px;
 //           margin: 0 auto;
 //         }
@@ -387,10 +461,17 @@
 //             grid-template-columns: repeat(2, 1fr);
 //           }
 //         }
+
+//         @media (max-width: 600px) {
+//           .services-grid {
+//             gap: 14px;
+//           }
+//         }
 //       `}</style>
 //     </section>
 //   );
 // }
+
 
 
 
@@ -439,7 +520,7 @@ const SERVICE_DETAILS = {
     para1:
       "We craft a strong and memorable brand identity that helps your business stand out in a crowded market.",
     para2:
-      "From positioning and messaging to visual identity, we build a brand that connects emotionally with your audience and builds long-term trust."
+      "From positioning and messaging to visual identity, we build a brand that connects emotionally with your audience and builds long-term trust.",
   },
   "Content Marketing": {
     title: "Content Marketing",
@@ -447,7 +528,7 @@ const SERVICE_DETAILS = {
     para1:
       "We create strategic content that positions your brand as an authority in your industry.",
     para2:
-      "Our content drives engagement, builds trust, and converts audiences into loyal customers through storytelling and value-driven messaging."
+      "Our content drives engagement, builds trust, and converts audiences into loyal customers through storytelling and value-driven messaging.",
   },
   "Performance Marketing": {
     title: "Performance Marketing",
@@ -455,7 +536,7 @@ const SERVICE_DETAILS = {
     para1:
       "We run data-driven ad campaigns focused purely on results and ROI.",
     para2:
-      "Every campaign is optimized for conversions, ensuring maximum leads and revenue at minimum cost."
+      "Every campaign is optimized for conversions, ensuring maximum leads and revenue at minimum cost.",
   },
   "Online Marketing": {
     title: "Online Marketing",
@@ -463,7 +544,7 @@ const SERVICE_DETAILS = {
     para1:
       "We design full-funnel digital marketing strategies tailored to your business goals.",
     para2:
-      "From awareness to conversion, we ensure your brand reaches the right audience at every stage."
+      "From awareness to conversion, we ensure your brand reaches the right audience at every stage.",
   },
   "E-commerce Growth": {
     title: "E-commerce Growth",
@@ -471,7 +552,7 @@ const SERVICE_DETAILS = {
     para1:
       "We help e-commerce brands scale through optimization and marketing systems.",
     para2:
-      "From Shopify setup to scaling sales, we focus on improving store performance and revenue."
+      "From Shopify setup to scaling sales, we focus on improving store performance and revenue.",
   },
   "Paid Marketing": {
     title: "Paid Marketing",
@@ -479,7 +560,7 @@ const SERVICE_DETAILS = {
     para1:
       "We create high-performance Meta and Google ad campaigns.",
     para2:
-      "Our goal is maximum ROI through smart targeting and optimization."
+      "Our goal is maximum ROI through smart targeting and optimization.",
   },
   SEO: {
     title: "SEO",
@@ -487,7 +568,7 @@ const SERVICE_DETAILS = {
     para1:
       "We help your brand rank higher on Google and drive organic traffic.",
     para2:
-      "Our SEO strategies improve visibility, authority, and long-term search performance."
+      "Our SEO strategies improve visibility, authority, and long-term search performance.",
   },
   "Social Media Marketing": {
     title: "Social Media Marketing",
@@ -495,7 +576,7 @@ const SERVICE_DETAILS = {
     para1:
       "We build strong social media presence through engaging content.",
     para2:
-      "We grow audience, engagement, and conversions through consistent strategy."
+      "We grow audience, engagement, and conversions through consistent strategy.",
   },
   AEO: {
     title: "AEO (Answer Engine Optimization)",
@@ -503,8 +584,8 @@ const SERVICE_DETAILS = {
     para1:
       "We optimize your content for AI search and voice assistants.",
     para2:
-      "This ensures your brand appears in AI answers, snippets, and future search systems."
-  }
+      "This ensures your brand appears in AI answers, snippets, and future search systems.",
+  },
 };
 
 /* ---------------- TOOLS ---------------- */
@@ -534,11 +615,15 @@ function ServiceCard({ s, onClick }) {
         width: "100%",
         height: "100%",
         cursor: "pointer",
-        transform: hovered ? "translateY(-6px) scale(1.02)" : "translateY(0)",
+        transform: hovered
+          ? "translateY(-6px) scale(1.02)"
+          : "translateY(0)",
         boxShadow: hovered
-          ? "0 20px 50px rgba(32,150,243,0.25)"
-          : "0 4px 16px rgba(17,4,41,0.08)",
-        border: "1px solid rgba(32,150,243,0.08)",
+          ? "0 20px 50px rgba(32,150,243,0.30)"
+          : "0 4px 16px rgba(0,0,0,0.20)",
+        border: hovered
+          ? "1px solid rgba(32,150,243,0.35)"
+          : "1px solid rgba(255,255,255,0.08)",
         transition: "all 0.35s ease",
       }}
     >
@@ -554,13 +639,12 @@ function ServiceCard({ s, onClick }) {
         }}
       />
 
-      {/* ORIGINAL DARK OVERLAY */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           background:
-            "linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.15))",
+            "linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.20))",
         }}
       />
 
@@ -595,7 +679,7 @@ function ServiceCard({ s, onClick }) {
   );
 }
 
-/* ---------------- TOOLS MARQUEE ---------------- */
+/* ---------------- TOOLS CARD ---------------- */
 function ToolCard({ tool }) {
   const [hovered, setHovered] = useState(false);
 
@@ -612,7 +696,9 @@ function ToolCard({ tool }) {
         cursor: "pointer",
         transform: hovered ? "translateY(-4px)" : "none",
         transition: "all 0.25s ease",
-        border: "1px solid rgba(255,255,255,0.08)",
+        border: hovered
+          ? "1px solid rgba(32,150,243,0.35)"
+          : "1px solid rgba(255,255,255,0.08)",
       }}
     >
       <img
@@ -627,13 +713,12 @@ function ToolCard({ tool }) {
         }}
       />
 
-      {/* ORIGINAL DARK OVERLAY */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           background:
-            "linear-gradient(to top, rgba(0,0,0,0.68), rgba(0,0,0,0.12))",
+            "linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0.15))",
         }}
       />
 
@@ -663,6 +748,7 @@ function ToolCard({ tool }) {
   );
 }
 
+/* ---------------- MARQUEE ---------------- */
 function ToolsMarquee() {
   const items = [...TOOLS, ...TOOLS];
 
@@ -684,18 +770,35 @@ function ToolsMarquee() {
   );
 }
 
-export default function ServicesSection() {
+/* ---------------- MAIN ---------------- */
+export default function ServicesSection({ theme = "dark" }) {
   const [activeService, setActiveService] = useState(null);
   const detailsRef = useRef(null);
+
+  const isLight = theme === "light";
+
+  const bgColor = isLight ? "#ffffff" : "#16163f";
+  const cardBg = isLight
+    ? "rgba(32,150,243,0.04)"
+    : "rgba(255,255,255,0.06)";
+  const textColor = isLight ? "#16163f" : "#ffffff";
+  const subText = isLight
+    ? "rgba(22,22,63,0.65)"
+    : "#E3F2FD";
+
+  const borderColor = isLight
+    ? "1px solid rgba(32,150,243,0.12)"
+    : "1px solid rgba(32,150,243,0.20)";
 
   return (
     <section
       style={{
-        background: "#FFFFFF",
+        background: bgColor,
         padding: "80px 20px",
       }}
     >
       <SectionHeader
+        theme={isLight ? "light" : "dark"}
         tag="What we do"
         title="Every lever your brand"
         highlight="needs to grow."
@@ -722,7 +825,6 @@ export default function ServicesSection() {
                   detailsRef.current?.scrollIntoView({
                     behavior: "smooth",
                     block: "start",
-                    inline: "nearest",
                   });
                 }, 100);
               }}
@@ -746,10 +848,10 @@ export default function ServicesSection() {
               alignItems: "center",
               padding: "32px",
               borderRadius: 28,
-              background: "#110429",
-              color: "#fff",
-              border: "1px solid rgba(32,150,243,0.12)",
-              boxShadow: "0 20px 60px rgba(17,4,41,0.18)",
+              background: cardBg,
+              color: textColor,
+              border: borderColor,
+              boxShadow: "0 20px 60px rgba(0,0,0,0.12)",
             }}
           >
             <div>
@@ -757,7 +859,7 @@ export default function ServicesSection() {
                 style={{
                   fontSize: "2rem",
                   marginBottom: 15,
-                  color: "#FFFFFF",
+                  color: textColor,
                 }}
               >
                 {SERVICE_DETAILS[activeService].title}
@@ -765,10 +867,10 @@ export default function ServicesSection() {
 
               <p
                 style={{
-                  opacity: 0.9,
+                  opacity: 0.85,
                   lineHeight: 1.9,
                   marginBottom: 12,
-                  color: "#E3F2FD",
+                  color: subText,
                 }}
               >
                 {SERVICE_DETAILS[activeService].para1}
@@ -776,9 +878,9 @@ export default function ServicesSection() {
 
               <p
                 style={{
-                  opacity: 0.82,
+                  opacity: 0.75,
                   lineHeight: 1.9,
-                  color: "#D6ECFF",
+                  color: subText,
                 }}
               >
                 {SERVICE_DETAILS[activeService].para2}
@@ -795,8 +897,6 @@ export default function ServicesSection() {
                   border: "none",
                   cursor: "pointer",
                   fontWeight: 600,
-                  boxShadow: "0 10px 24px rgba(32,150,243,0.28)",
-                  transition: "all 0.3s ease",
                 }}
               >
                 Close
@@ -812,7 +912,9 @@ export default function ServicesSection() {
                   height: "350px",
                   objectFit: "cover",
                   borderRadius: 22,
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  border: isLight
+                    ? "1px solid rgba(32,150,243,0.10)"
+                    : "1px solid rgba(255,255,255,0.10)",
                 }}
               />
             </div>
@@ -826,7 +928,9 @@ export default function ServicesSection() {
           <p
             style={{
               marginBottom: 20,
-              color: "#5B6B88",
+              color: isLight
+                ? "rgba(22,22,63,0.55)"
+                : "rgba(255,255,255,0.50)",
               letterSpacing: "0.08em",
               fontWeight: 500,
             }}
@@ -840,7 +944,7 @@ export default function ServicesSection() {
 
       <style>{`
         @keyframes marqueeScroll {
-          0% { transform: translateX(0); }
+          0%   { transform: translateX(0); }
           100% { transform: translateX(-50%); }
         }
 
@@ -859,9 +963,15 @@ export default function ServicesSection() {
           }
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 700px) {
+
           .services-grid {
-            gap: 14px;
+            grid-template-columns: 1fr;
+          }
+
+          .services-grid > * {
+            min-height: 220px !important;
+            grid-row: span 1 !important;
           }
         }
       `}</style>

@@ -118,21 +118,17 @@
 //     const el = headerRef.current;
 //     if (!el) return;
 
-//     const obs = new IntersectionObserver(
-//       ([entry]) => {
-//         if (entry.isIntersecting) {
-//           el.style.opacity = "1";
-//           el.style.transform = "translateY(0) scale(1)";
-//         } else {
-//           el.style.opacity = "0";
-//           el.style.transform = "translateY(60px) scale(0.97)";
-//         }
-//       },
-//       { threshold: 0.05 }
-//     );
+//     const obs = new IntersectionObserver(([entry]) => {
+//       if (entry.isIntersecting) {
+//         el.style.opacity = "1";
+//         el.style.transform = "translateY(0) scale(1)";
+//       } else {
+//         el.style.opacity = "0";
+//         el.style.transform = "translateY(60px) scale(0.97)";
+//       }
+//     });
 
 //     obs.observe(el);
-
 //     return () => obs.disconnect();
 //   }, []);
 
@@ -141,21 +137,17 @@
 //     const el = trackWrapRef.current;
 //     if (!el) return;
 
-//     const obs = new IntersectionObserver(
-//       ([entry]) => {
-//         if (entry.isIntersecting) {
-//           el.style.opacity = "1";
-//           el.style.transform = "translateY(0) scale(1)";
-//         } else {
-//           el.style.opacity = "0";
-//           el.style.transform = "translateY(60px) scale(0.97)";
-//         }
-//       },
-//       { threshold: 0.05 }
-//     );
+//     const obs = new IntersectionObserver(([entry]) => {
+//       if (entry.isIntersecting) {
+//         el.style.opacity = "1";
+//         el.style.transform = "translateY(0) scale(1)";
+//       } else {
+//         el.style.opacity = "0";
+//         el.style.transform = "translateY(60px) scale(0.97)";
+//       }
+//     });
 
 //     obs.observe(el);
-
 //     return () => obs.disconnect();
 //   }, []);
 
@@ -188,7 +180,6 @@
 //     if (newOffset >= halfWidth) newOffset -= halfWidth;
 
 //     offsetRef.current = newOffset;
-
 //     track.style.transform = `translateX(${-newOffset}px)`;
 //   };
 
@@ -209,7 +200,7 @@
 //       <style>{`
 //         .bs-section {
 //           width: 100%;
-//           background: #fff;
+//           background: #ffffff;
 //           padding: 90px 20px 70px;
 //           box-sizing: border-box;
 //           overflow: hidden;
@@ -238,17 +229,17 @@
 //         .bs-card {
 //           flex: 0 0 320px;
 //           height: 380px;
-//           background: #F0EBE1;
+//           background: #f5fbff;
 //           border-radius: 22px;
 //           overflow: hidden;
-//           border: 1px solid rgba(0,0,0,0.05);
-//           box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+//           border: 1px solid rgba(17,4,41,0.08);
+//           box-shadow: 0 10px 30px rgba(17,4,41,0.05);
 //           transition: all 0.35s ease;
 //         }
 
 //         .bs-card:hover {
 //           transform: translateY(-8px);
-//           box-shadow: 0 20px 60px rgba(217,119,87,0.15);
+//           box-shadow: 0 20px 60px rgba(32,150,243,0.15);
 //         }
 
 //         .bs-img-wrap {
@@ -274,7 +265,7 @@
 //         .bs-card-name {
 //           font-size: 1.1rem;
 //           font-weight: 700;
-//           color: #1A1A1A;
+//           color: #110429;
 //           margin-bottom: 8px;
 //         }
 
@@ -282,126 +273,15 @@
 //           font-size: 0.72rem;
 //           font-weight: 600;
 //           letter-spacing: 1px;
-//           color: #D97757;
+//           color: #2096F3;
 //           text-transform: uppercase;
 //           margin-bottom: 14px;
 //         }
 
 //         .bs-card-desc {
 //           font-size: 0.9rem;
-//           color: #777;
+//           color: rgba(17,4,41,0.65);
 //           line-height: 1.7;
-//         }
-
-//         /* TABLET */
-
-//         @media (max-width: 992px) {
-//           .bs-section {
-//             padding: 80px 18px 60px;
-//           }
-
-//           .bs-track {
-//             gap: 18px;
-//           }
-
-//           .bs-card {
-//             flex: 0 0 280px;
-//             height: 350px;
-//           }
-
-//           .bs-img-wrap {
-//             height: 180px;
-//           }
-
-//           .bs-card-body {
-//             padding: 18px;
-//           }
-
-//           .bs-card-name {
-//             font-size: 1rem;
-//           }
-
-//           .bs-card-desc {
-//             font-size: 0.82rem;
-//             line-height: 1.6;
-//           }
-//         }
-
-//         /* MOBILE */
-
-//         @media (max-width: 768px) {
-//           .bs-section {
-//             padding: 70px 16px 50px;
-//           }
-
-//           .bs-track-outer {
-//             margin-top: 30px;
-//           }
-
-//           .bs-track {
-//             gap: 14px;
-//           }
-
-//           .bs-card {
-//             flex: 0 0 240px;
-//             height: 320px;
-//             border-radius: 18px;
-//           }
-
-//           .bs-img-wrap {
-//             height: 150px;
-//           }
-
-//           .bs-card-body {
-//             padding: 16px;
-//           }
-
-//           .bs-card-name {
-//             font-size: 0.95rem;
-//           }
-
-//           .bs-card-cat {
-//             font-size: 0.62rem;
-//             margin-bottom: 10px;
-//           }
-
-//           .bs-card-desc {
-//             font-size: 0.76rem;
-//             line-height: 1.55;
-//           }
-//         }
-
-//         /* SMALL MOBILE */
-
-//         @media (max-width: 480px) {
-//           .bs-section {
-//             padding: 60px 14px 40px;
-//           }
-
-//           .bs-track {
-//             gap: 12px;
-//           }
-
-//           .bs-card {
-//             flex: 0 0 210px;
-//             height: 290px;
-//           }
-
-//           .bs-img-wrap {
-//             height: 130px;
-//           }
-
-//           .bs-card-body {
-//             padding: 14px;
-//           }
-
-//           .bs-card-name {
-//             font-size: 0.88rem;
-//           }
-
-//           .bs-card-desc {
-//             font-size: 0.72rem;
-//           }
 //         }
 //       `}</style>
 
@@ -410,20 +290,17 @@
 //         {/* HEADER */}
 //         <div ref={headerRef} style={revealStyle}>
 //           <SectionHeader
-//   tag="Brands"
-//   title="Trusted by"
-//   highlight="Global Brands."
-//   subtitle="As a leading digital marketing company in India, ThelocalHub Media works with global brands to deliver consistent, growth-focused results."
-// />
+//             tag="Brands"
+//             title="Trusted by"
+//             highlight="Global Brands."
+//             subtitle="As a leading digital marketing company in India, ThelocalHub Media works with global brands to deliver consistent, growth-focused results."
+//           />
 //         </div>
 
 //         {/* CAROUSEL */}
 //         <div
 //           ref={trackWrapRef}
-//           style={{
-//             ...revealStyle,
-//             transitionDelay: "120ms",
-//           }}
+//           style={{ ...revealStyle, transitionDelay: "120ms" }}
 //           className="bs-track-outer"
 //         >
 //           <div
@@ -435,26 +312,16 @@
 //             onMouseMove={handleMouseMove}
 //             onMouseUp={handleMouseUp}
 //           >
-//             {allCards.map((card, i) => (
+//             {CARDS.concat(CARDS).map((card, i) => (
 //               <div key={i} className="bs-card">
 //                 <div className="bs-img-wrap">
-//                   <img
-//                     src={card.image}
-//                     alt={card.name}
-//                     draggable={false}
-//                   />
+//                   <img src={card.image} alt={card.name} draggable={false} />
 //                 </div>
 
 //                 <div className="bs-card-body">
 //                   <p className="bs-card-name">{card.name}</p>
-
-//                   <p className="bs-card-cat">
-//                     {card.category}
-//                   </p>
-
-//                   <p className="bs-card-desc">
-//                     {card.desc}
-//                   </p>
+//                   <p className="bs-card-cat">{card.category}</p>
+//                   <p className="bs-card-desc">{card.desc}</p>
 //                 </div>
 //               </div>
 //             ))}
@@ -465,6 +332,8 @@
 //     </>
 //   );
 // }
+
+
 
 import { useRef, useEffect } from "react";
 import metalImg from "../assets/metal-supermarket.png";
@@ -561,21 +430,16 @@ export default function BrandsSection() {
     const animate = () => {
       if (!pausedRef.current && !isDraggingRef.current) {
         const halfWidth = track.scrollWidth / 2;
-
         offsetRef.current += speed;
-
         if (offsetRef.current >= halfWidth) {
           offsetRef.current -= halfWidth;
         }
-
         track.style.transform = `translateX(${-offsetRef.current}px)`;
       }
-
       rafRef.current = requestAnimationFrame(animate);
     };
 
     rafRef.current = requestAnimationFrame(animate);
-
     return () => cancelAnimationFrame(rafRef.current);
   }, []);
 
@@ -583,7 +447,6 @@ export default function BrandsSection() {
   useEffect(() => {
     const el = headerRef.current;
     if (!el) return;
-
     const obs = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         el.style.opacity = "1";
@@ -593,7 +456,6 @@ export default function BrandsSection() {
         el.style.transform = "translateY(60px) scale(0.97)";
       }
     });
-
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
@@ -602,7 +464,6 @@ export default function BrandsSection() {
   useEffect(() => {
     const el = trackWrapRef.current;
     if (!el) return;
-
     const obs = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         el.style.opacity = "1";
@@ -612,52 +473,33 @@ export default function BrandsSection() {
         el.style.transform = "translateY(60px) scale(0.97)";
       }
     });
-
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
 
-  const handleMouseEnter = () => {
-    pausedRef.current = true;
-  };
-
-  const handleMouseLeave = () => {
-    pausedRef.current = false;
-    isDraggingRef.current = false;
-  };
-
+  const handleMouseEnter = () => { pausedRef.current = true; };
+  const handleMouseLeave = () => { pausedRef.current = false; isDraggingRef.current = false; };
   const handleMouseDown = (e) => {
     isDraggingRef.current = true;
     dragStartXRef.current = e.clientX;
     dragStartOffsetRef.current = offsetRef.current;
   };
-
   const handleMouseMove = (e) => {
     if (!isDraggingRef.current) return;
-
     const track = trackRef.current;
     const halfWidth = track.scrollWidth / 2;
-
-    let newOffset =
-      dragStartOffsetRef.current +
-      (dragStartXRef.current - e.clientX);
-
+    let newOffset = dragStartOffsetRef.current + (dragStartXRef.current - e.clientX);
     if (newOffset < 0) newOffset += halfWidth;
     if (newOffset >= halfWidth) newOffset -= halfWidth;
-
     offsetRef.current = newOffset;
     track.style.transform = `translateX(${-newOffset}px)`;
   };
-
-  const handleMouseUp = () => {
-    isDraggingRef.current = false;
-  };
+  const handleMouseUp = () => { isDraggingRef.current = false; };
 
   const revealStyle = {
     opacity: 0,
     transform: "translateY(60px) scale(0.97)",
-    transition:
-      "opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1)",
+    transition: "opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1)",
     willChange: "opacity, transform",
   };
 
@@ -666,7 +508,7 @@ export default function BrandsSection() {
       <style>{`
         .bs-section {
           width: 100%;
-          background: #ffffff;
+          background: #16163f;
           padding: 90px 20px 70px;
           box-sizing: border-box;
           overflow: hidden;
@@ -695,17 +537,18 @@ export default function BrandsSection() {
         .bs-card {
           flex: 0 0 320px;
           height: 380px;
-          background: #f5fbff;
+          background: rgba(255,255,255,0.05);
           border-radius: 22px;
           overflow: hidden;
-          border: 1px solid rgba(17,4,41,0.08);
-          box-shadow: 0 10px 30px rgba(17,4,41,0.05);
+          border: 1px solid rgba(255,255,255,0.08);
+          box-shadow: 0 10px 30px rgba(0,0,0,0.20);
           transition: all 0.35s ease;
         }
 
         .bs-card:hover {
           transform: translateY(-8px);
-          box-shadow: 0 20px 60px rgba(32,150,243,0.15);
+          box-shadow: 0 20px 60px rgba(32,150,243,0.18);
+          border-color: rgba(32,150,243,0.25);
         }
 
         .bs-img-wrap {
@@ -731,7 +574,7 @@ export default function BrandsSection() {
         .bs-card-name {
           font-size: 1.1rem;
           font-weight: 700;
-          color: #110429;
+          color: #ffffff;
           margin-bottom: 8px;
         }
 
@@ -746,7 +589,7 @@ export default function BrandsSection() {
 
         .bs-card-desc {
           font-size: 0.9rem;
-          color: rgba(17,4,41,0.65);
+          color: rgba(255,255,255,0.55);
           line-height: 1.7;
         }
       `}</style>
@@ -756,6 +599,7 @@ export default function BrandsSection() {
         {/* HEADER */}
         <div ref={headerRef} style={revealStyle}>
           <SectionHeader
+            theme="dark"
             tag="Brands"
             title="Trusted by"
             highlight="Global Brands."
@@ -783,7 +627,6 @@ export default function BrandsSection() {
                 <div className="bs-img-wrap">
                   <img src={card.image} alt={card.name} draggable={false} />
                 </div>
-
                 <div className="bs-card-body">
                   <p className="bs-card-name">{card.name}</p>
                   <p className="bs-card-cat">{card.category}</p>
