@@ -33,7 +33,7 @@ const PROBLEMS = [
     title: "You have a brand",
     desc: "but it doesn't speak to the right buyer.",
     badge: "No Connect",
-    badgeColor: "#2096F3",
+    badgeColor: "var(--primary)",
   },
 ];
 
@@ -46,10 +46,11 @@ export default function ProblemSection() {
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
         .prob-section {
-          background: #1e1e4a;
+          background: var(--dark);
           padding: 100px 24px 110px;
           font-family: 'Poppins', sans-serif;
           overflow: hidden;
+          position: relative;
         }
 
         .prob-row {
@@ -57,6 +58,7 @@ export default function ProblemSection() {
           justify-content: center;
           align-items: flex-start;
           gap: 20px;
+          margin-top: 70px;
         }
 
         .prob-node {
@@ -71,7 +73,10 @@ export default function ProblemSection() {
         }
 
         @keyframes nodeIn {
-          to { opacity: 1; transform: translateY(0) scale(1); }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
         }
 
         .prob-node:nth-child(1) { animation-delay: 0.1s; }
@@ -84,7 +89,7 @@ export default function ProblemSection() {
           height: 185px;
           border-radius: 50%;
           padding: 6px;
-          background: radial-gradient(circle at top left, #1e1e4a, #16163f);
+          background: radial-gradient(circle at top left, #1e1e4a, var(--dark));
           box-shadow: 0 18px 45px rgba(0,0,0,0.35);
           position: relative;
           transition: transform 0.4s ease, box-shadow 0.4s ease;
@@ -92,8 +97,12 @@ export default function ProblemSection() {
         }
 
         @keyframes float {
-          0%,100% { transform: translateY(0px); }
-          50% { transform: translateY(-10px); }
+          0%,100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-10px);
+          }
         }
 
         .prob-img-wrapper:hover {
@@ -113,13 +122,21 @@ export default function ProblemSection() {
           position: absolute;
           inset: 10px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(32,150,243,0.15), transparent 70%);
+          background: radial-gradient(
+            circle,
+            rgba(32,150,243,0.15),
+            transparent 70%
+          );
           animation: glow 3s ease-in-out infinite;
         }
 
         @keyframes glow {
-          0%,100% { opacity: 0.6; }
-          50% { opacity: 1; }
+          0%,100% {
+            opacity: 0.6;
+          }
+          50% {
+            opacity: 1;
+          }
         }
 
         .prob-ring-outer,
@@ -132,26 +149,39 @@ export default function ProblemSection() {
         }
 
         .prob-ring-outer {
-          width: 240px; height: 240px;
+          width: 240px;
+          height: 240px;
           border: 2px dashed var(--ring-color);
-          top: -28px; left: -28px;
+          top: -28px;
+          left: -28px;
           animation: spin 16s linear infinite;
         }
 
         .prob-ring-inner {
-          width: 210px; height: 210px;
+          width: 210px;
+          height: 210px;
           border: 2px dashed var(--ring-color);
-          top: -12px; left: -12px;
+          top: -12px;
+          left: -12px;
           animation: spin-rev 10s linear infinite;
         }
 
         @keyframes spin {
-          from { transform: rotate(0deg); }
-          to   { transform: rotate(360deg); }
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(360deg);
+          }
         }
+
         @keyframes spin-rev {
-          from { transform: rotate(0deg); }
-          to   { transform: rotate(-360deg); }
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(-360deg);
+          }
         }
 
         .prob-badge {
@@ -162,21 +192,25 @@ export default function ProblemSection() {
           border-radius: 999px;
           font-size: 10px;
           font-weight: 800;
-          color: #000;
+          color: var(--dark);
           text-transform: uppercase;
           animation: pop 2s ease infinite alternate;
         }
 
         @keyframes pop {
-          from { transform: scale(1); }
-          to   { transform: scale(1.08); }
+          from {
+            transform: scale(1);
+          }
+          to {
+            transform: scale(1.08);
+          }
         }
 
         .prob-title {
           margin-top: 26px;
           font-size: 1.15rem;
           font-weight: 700;
-          color: #ffffff;
+          color: var(--white);
         }
 
         .prob-desc {
@@ -194,7 +228,7 @@ export default function ProblemSection() {
         .bottom-main {
           font-size: 1.25rem;
           font-weight: 700;
-          color: #ffffff;
+          color: var(--white);
         }
 
         .pill {
@@ -202,8 +236,8 @@ export default function ProblemSection() {
           margin-top: 22px;
           padding: 12px 28px;
           border-radius: 999px;
-          background: linear-gradient(135deg, #2096F3, #1a6fd4);
-          color: #fff;
+          background: linear-gradient(135deg, var(--primary), #1a6fd4);
+          color: var(--white);
           font-weight: 700;
           font-size: 0.95rem;
           box-shadow: 0 8px 24px rgba(32,150,243,0.30);
@@ -219,7 +253,6 @@ export default function ProblemSection() {
       `}</style>
 
       <section className="prob-section">
-
         <Reveal>
           <div className="max-w-6xl mx-auto">
             <SectionHeader
@@ -252,10 +285,17 @@ export default function ProblemSection() {
                 <div className="prob-ring-inner" />
 
                 <div className="prob-img-wrapper">
-                  <img src={item.img} alt={item.title} className="prob-img" />
+                  <img
+                    src={item.img}
+                    alt={item.title}
+                    className="prob-img"
+                  />
                 </div>
 
-                <div className="prob-badge" style={{ background: item.badgeColor }}>
+                <div
+                  className="prob-badge"
+                  style={{ background: item.badgeColor }}
+                >
                   {item.badge}
                 </div>
               </div>
@@ -271,6 +311,7 @@ export default function ProblemSection() {
             <div className="bottom-main">
               The brands winning in 2025 don't fix problems one by one.
             </div>
+
             <div style={{ display: "flex", justifyContent: "center" }}>
               <div className="pill">
                 They build systems — and so do we.
@@ -278,7 +319,6 @@ export default function ProblemSection() {
             </div>
           </div>
         </Reveal>
-
       </section>
     </>
   );
