@@ -6,24 +6,19 @@ module.exports = {
       fontFamily: {
         main: ["Poppins", "sans-serif"],
       },
-      // colors: {
-      //   primary:       "#D97757",
-      //   bgMain:        "#F5F0E8",
-      //   bgSoft:        "#EDE8D9",
-      //   card:          "#F0EBE1",
-      //   textPrimary:   "#1A1A1A",
-      //   textSecondary: "#8C8C8C",
-      // },
-         colors: {
-        primary: "#FFFFFF",   // White
-        secondary: "#2096F3", // Blue
-        accent: "#110429",    // Dark Purple
+      colors: {
+        primary:       "#2096F3",
+        bgMain:        "#16163f",
+        bgSoft:        "#1a1a4a",
+        card:          "#1e1e4a",
+        textPrimary:   "#ffffff",
+        textSecondary: "rgba(255,255,255,0.6)",
       },
       animation: {
-        fadeUp:        "fadeUp 0.8s ease both",
-        fadeUpDelay:   "fadeUp 0.9s 0.2s ease both",
-        scrollPulse:   "scrollPulse 2s ease infinite",
-        scroll:        "scroll 10s linear infinite",
+        fadeUp:      "fadeUp 0.8s ease both",
+        fadeUpDelay: "fadeUp 0.9s 0.2s ease both",
+        scrollPulse: "scrollPulse 2s ease infinite",
+        scroll:      "scroll 10s linear infinite",
       },
       keyframes: {
         fadeUp: {
@@ -43,6 +38,3 @@ module.exports = {
   },
   plugins: [],
 };
-
-
-
